@@ -4,6 +4,7 @@ This will involve figuring out how to store the needed values planning out how e
 First, I will plan the structure of the neural network, then I will plan how operations will happen, and how gradients will be calculated (for the purposes of gradient descent and calculating derivatives needed for the physics-informed part).
 
 # Neural Network Structure
+## Defining Layers
 I plan to have my neural network structured in the following way:
 First, I have the following neural network layers.
 * An input layer $\mathbf{x}$ that is a column vector
@@ -25,3 +26,21 @@ Assume that there are $n$ hidden layers in the neural network.
 * $`\mathbf{z}_i=\mathbf{W}_i\mathbf{h}_{i-1}+\mathbf{b}_i`$ (for $1<i<n$)
 * $`\mathbf{y}=\mathbf{W}_n\mathbf{h}_{n-1}+\mathbf{b}_n`$ the last hidden layer activation feeds into the outputs.
 * $\mathcal{L}(\mathbf{y})$ has not been defined yet since it is more complicated for PINNs.
+
+## Representations
+I will have struct that contains all the values in all the layers and trained parameters.
+All of the column vectors are simply Odin slices, but the weight matrices are a bit more difficult.
+Unfortunately, I can't use the Odin built-in `matrix` type because it can only contain a maximum of 64 values.
+So, I have to implement a matrix myself.
+They will be row-major slices of contiguous memory, meaning every value in a row of the matrix will be next to its row neighbors in memory, and the slice contains the entire matrix.
+
+# Automatic Differentiation
+So far, the hardest thing about doing this project seems to be calculating the derivatives needed for the loss function and gradient descent.
+The derivatives in the loss function are the derivatives that are in the physics differential equation of interest.
+The derivatives in gradient descent are $\frac{\partial\mathcal{L}}{\partial w_i}$ and $\frac{\partial\mathcal{L}}{\partial b_i}$ where $w_i$ is each individual weight in the NN and $b_i$ is each individual bias value in the NN.
+These are essentially the effect that each weight and bias value has on the loss function, and optimizing the NN involves adjusting the weight and bias values to minimize $\mathcal{L}$.
+These two classes of derivatives require two different methods to calculate.
+
+## Physics Derivatives: METHOD
+
+## Gradient Descent Derivatives: Reverse-Mode Automatic Differentiation
