@@ -60,10 +60,10 @@ Until at least the calculation of the loss function, these operations are easy e
 For each of these operations in the forward pass, in the backwards pass, we can use the information we track to easily get the partial derivatives we seek.
 This comes from a result of the chain rule.
 
-We define the quantities of interest as adjoints $\overline{w}_i$: derivatives of a chosen output variable $y$ with respect to a subexpression $w_i$.
+We define the quantities of interest as adjoints $\bar{w}_i$: derivatives of a chosen output variable $y$ with respect to a subexpression $w_i$.
 We define this mathematically as the following.
-$$\overline{w}_i=\frac{\partial y}{\partial w_i}$$
+$$\bar{w}_i=\frac{\partial y}{\partial w_i}$$
 $w_i$ could be a weight, bias, hidden layer node, or any other node in our NN.
 Recall that these adjoints are precicely what we need for gradient descent.
 By the chain rule, if an intermediate result $w_i$ is used direcly in a later part of the forward pass (like $z_1$ feeding into $h_1$), then the following is also true.
-$$\overline{w}_i=\sum_{j\in\text{successors of }i}\overline{w}_j\frac{\partial w_j}{\partial w_i}$$
+$$`\bar{w}_i=\sum_{j\in\text{successors of }i}\bar{w}_j\frac{\partial w_j}{\partial w_i}`$$
