@@ -73,7 +73,7 @@ By the chain rule, if an intermediate result $w_i$ is used direcly in a later pa
 \bar{w}_i=\sum_{j\in\text{successors of }i}\bar{w}_j\frac{\partial w_j}{\partial w_i}
 ```
 
-Test:
+Note: This graph might be helpful in demonstrating the successors thing.
 ```mermaid
 flowchart LR
   subgraph Inputs
@@ -87,8 +87,8 @@ flowchart LR
   end
 
   subgraph Activations
-    a1((a1))
-    a2((a2))
+    h1((h1))
+    h2((h2))
   end
 
   subgraph Outputs
@@ -101,11 +101,11 @@ flowchart LR
   x2 --> z1
   x2 --> z2
 
-  z1 --> a1
-  z2 --> a2
+  z1 --> h1
+  z2 --> h2
 
-  a1 --> y1
-  a1 --> y2
-  a2 --> y1
-  a2 --> y2
+  h1 --> y1
+  h1 --> y2
+  h2 --> y1
+  h2 --> y2
 ```
