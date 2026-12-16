@@ -69,4 +69,6 @@ $w_i$ could be a weight, bias, hidden layer node, or any other node in our NN.
 Recall that these adjoints are precicely what we need for gradient descent.
 By the chain rule, if an intermediate result $w_i$ is used direcly in a later part of the forward pass (like $z_1$ feeding into $h_1$), then the following is also true.
 
-$$`\bar{w}_i=\sum_{j\in\text{successors of }i}\bar{w}_j\frac{\partial w_j}{\partial w_i}`$$
+```math
+\bar{w}_i=\sum_{j\in\text{successors of }i}\bar{w}_j\frac{\partial w_j}{\partial w_i}
+```
