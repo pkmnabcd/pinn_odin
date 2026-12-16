@@ -105,10 +105,8 @@ flowchart LR
   end
 
   subgraph Biases
-    b11((b11))
-    b12((b12))
-    b21((b21))
-    b22((b22))
+    b1((b1))
+    b2((b2))
   end
 
   x1 --> z1
@@ -121,10 +119,8 @@ flowchart LR
   w21 --> z1
   w22 --> z2
 
-  b11 --> z1
-  b12 --> z2
-  b21 --> z1
-  b22 --> z2
+  b1 --> z1
+  b2 --> z2
 
   z1 --> h1
   z2 --> h2
