@@ -73,6 +73,7 @@ By the chain rule, if an intermediate result $w_i$ is used direcly in a later pa
 \bar{w}_i=\sum_{j\in\text{successors of }i}\bar{w}_j\frac{\partial w_j}{\partial w_i}
 ```
 
+TODO: Put in the actual adjoints I would use for the NN, then talk about vectorizing everything including the adjoints
 Note: This graph might be helpful in demonstrating the successors thing.
 ```mermaid
 flowchart LR
