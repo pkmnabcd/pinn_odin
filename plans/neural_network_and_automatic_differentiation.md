@@ -97,10 +97,34 @@ flowchart LR
     y2((y2))
   end
 
+  subgraph Weights
+    w11((w11))
+    w12((w12))
+    w21((w21))
+    w22((w22))
+  end
+
+  subgraph Biases
+    b11((b11))
+    b12((b12))
+    b21((b21))
+    b22((b22))
+  end
+
   x1 --> z1
   x1 --> z2
   x2 --> z1
   x2 --> z2
+
+  w11 --> z1
+  w12 --> z2
+  w21 --> z1
+  w22 --> z2
+
+  b11 --> z1
+  b12 --> z2
+  b21 --> z1
+  b22 --> z2
 
   z1 --> h1
   z2 --> h2
