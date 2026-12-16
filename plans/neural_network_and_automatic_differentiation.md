@@ -44,3 +44,26 @@ These two classes of derivatives require two different methods to calculate.
 ## Physics Derivatives: METHOD
 
 ## Gradient Descent Derivatives: Reverse-Mode Automatic Differentiation
+For the gradient descent process, we need the derivatives of the loss function $\mathcal{L}$ with respect to each weight and bias parameter.
+This can be obtained with one pass using the reverse-mode automatic differentiation (reverse-mode AD) method.
+I'll go ahead and cite my sources now.
+The following were super helpful when learning about this method.
+For learning the concept and some implementation details: [Hugging face article](https://huggingface.co/blog/andmholm/what-is-automatic-differentiation) and [Rufflewind blog](https://rufflewind.com/2016-12-30/reverse-mode-automatic-differentiation).
+For providing actual equations and succinctly explaining the specifics of the reverse method: [the Wikipedia article](https://en.wikipedia.org/wiki/Automatic_differentiation#Reverse_accumulation)
+For applying the method to neural networks and the math of the vectorized version: [a tutorial by the U of Toronto CS department](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.cs.toronto.edu/~rgrosse/courses/csc2541_2022/tutorials/tut01.pdf&ved=2ahUKEwij1_HPxNaYAxXmB4AAHZKADVMQFnoECCIQAQ&usg=AOvVaw1M0_EAWd70u7o_w1uSdjLc).
+
+To use reverse-mode AD, you have to keep track of the operations involved with the calculations starting from the input nodes to the loss function (the forward pass).
+As you do the forward pass, you build a DAG graph of the 'elementary operations' that take place on the way.
+'Elementary operations' are things like addition, subtraction, or the application of a function.
+Essentially, these operations have a known derivative.
+Until at least the calculation of the loss function, these operations are easy enough to calculate between each layer of the NN.
+For each of these operations in the forward pass, in the backwards pass, we can use the information we track to easily get the partial derivatives we seek.
+This comes from a result of the chain rule.
+
+We define the quantities of interest as adjoints $\overline{w}_i$: derivatives of a chosen output variable $y$ with respect to a subexpression $w_i$.
+We define this mathematically as the following.
+$$\overline{w}_i=\frac{\partial y}{\partial w_i}$$
+$w_i$ could be a weight, bias, hidden layer node, or any other node in our NN.
+Recall that these adjoints are precicely what we need for gradient descent.
+By the chain rule, if an intermediate result $w_i$ is used direcly in a later part of the forward pass (like $z_1$ feeding into $h_1$), then the following is also true.
+$$\overline{w}_i=\sum_{j\in\text{successors of }i}\overline{w}_j\frac{\partial w_j}{\partial w_i}$$
