@@ -17,7 +17,11 @@ I also need the following weights and biases that are trained during gradient de
 * Weight matrices $\mathbf{W}_i$
 
 The index $i$ refers to the hidden layer number.
-I hope to allow any number of layers, but if there are three layers, then $i\in[1,2,3]$.
+I hope to allow any number of layers, but if there are $n$ layers, then $i\in[1,2,\dots,n]$.
 These layers trained parameters are mathematically related as follows.
+Assume that there are $n$ hidden layers in the neural network.
 * $\mathbf{z}_1=\mathbf{W}_1\mathbf{x}+\mathbf{b}_1$
-* $\mathbf{h}_i=$
+* $\mathbf{h}_i=\tanh(\mathbf{z}_i)$, applied component-wise. I'm using the scalar-scalar activation function $\sigma(z)=\tanh(z)$.
+* $\mathbf{z}_i=\mathbf{W}_i\mathbf{h}_{i-1}+\mathbf{b}_i$ (for $1<i<n$)
+* $\mathbf{y}=\mathbf{W}_n\mathbf{h}_{n-1}+\mathbf{b}_n$
+* $\mathcal{L}(\mathbf{y})$ has not been defined yet since it is more complicated for PINNs.
