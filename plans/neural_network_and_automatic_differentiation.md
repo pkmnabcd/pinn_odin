@@ -72,3 +72,40 @@ By the chain rule, if an intermediate result $w_i$ is used direcly in a later pa
 ```math
 \bar{w}_i=\sum_{j\in\text{successors of }i}\bar{w}_j\frac{\partial w_j}{\partial w_i}
 ```
+
+Test:
+```mermaid
+flowchart LR
+  subgraph Inputs
+    x1((x1))
+    x2((x2))
+  end
+
+  subgraph Hidden Layer
+    z1((z1))
+    z2((z2))
+  end
+
+  subgraph Activations
+    a1((a1))
+    a2((a2))
+  end
+
+  subgraph Outputs
+    y1((y1))
+    y2((y2))
+  end
+
+  x1 --> z1
+  x1 --> z2
+  x2 --> z1
+  x2 --> z2
+
+  z1 --> a1
+  z2 --> a2
+
+  a1 --> y1
+  a1 --> y2
+  a2 --> y1
+  a2 --> y2
+```
