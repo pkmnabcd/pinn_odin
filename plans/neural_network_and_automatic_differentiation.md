@@ -10,6 +10,7 @@ First, I have the following neural network layers.
 * Hidden layers $\mathbf{z}_i$ in column vectors
 * Hidden layers $\mathbf{h}_i$ in column vectors
 * An output layer $\mathbf{y}$ that is a column vector
+* A loss function $\mathcal{L}$ that returns a scalar loss
 
 I also need the following weights and biases that are trained during gradient descent
 * Bias column vectors $\mathbf{b}_i$
@@ -17,3 +18,6 @@ I also need the following weights and biases that are trained during gradient de
 
 The index $i$ refers to the hidden layer number.
 I hope to allow any number of layers, but if there are three layers, then $i\in[1,2,3]$.
+These layers trained parameters are mathematically related as follows.
+* $\mathbf{z}_1=\mathbf{W}_1\mathbf{x}+\mathbf{b}_1$
+* $\mathbf{h}_i=$
