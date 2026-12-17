@@ -187,10 +187,9 @@ Using the above formulas and the mathematical relationships defined in the [NN L
 * $`\bar{\mathbf{b}}_{n+1}=\bar{\mathbf{y}}`$
 * $\bar{\mathbf{z}}_i=\bar{\mathbf{h}}_i\circ(1-\tanh^2(\mathbf{z}_i))$ where $\circ$ is component-wise multiplication, and $(1-\tanh^2(\mathbf{z}_i))$ is the derivative of our activation function.
 * $`\bar{\mathbf{h}}_i=\mathbf{W}_{i+1}^T\bar{\mathbf{z}}_{i+1}`$ (for $i\neq n$)
-* $`\bar{\mathbf{W}}_i=\bar{\mathbf{z}}_i\mathbf{h}_{i-1}^T`$ (for $i\neq1$)
-* $\bar{\mathbf{b}}_i=\bar{\mathbf{z}}_i$ (for $i\neq1$)
+* $`\bar{\mathbf{W}}_i=\bar{\mathbf{z}}_i\mathbf{h}_{i-1}^T`$ (for $i\neq1$ and $i<n+1$)
+* $\bar{\mathbf{b}}_i=\bar{\mathbf{z}}_i$ (for $i<n+1$)
 * $\bar{\mathbf{W}}_1=\bar{\mathbf{z}}_1\mathbf{x}^T$
-* $\bar{\mathbf{b}}_1=\bar{\mathbf{z}}_1$
 * $\bar{\mathbf{x}}=\mathbf{W}_1^T\bar{\mathbf{z}}_1$
 
 These are the adjoints that we need to optimize the neural network.
