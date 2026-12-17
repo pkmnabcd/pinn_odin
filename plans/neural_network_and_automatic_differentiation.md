@@ -73,6 +73,14 @@ By the chain rule, if an intermediate result $w_i$ is used direcly in a later pa
 \bar{w}_i=\sum_{j\in\text{successors of }i}\bar{w}_j\frac{\partial w_j}{\partial w_i}
 ```
 
+We can compute the adjoints starting from the seed adjoint $\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1$.
+Because of the structure of the neural network, instead of calculating all the adjoints individually, we can batch them with the same structure as was discussed in the [NN Layers Section](#defining-layers).
+This yields the following adjoint vectors.
+Say we have $n$ hidden layers in our neural network.
+* $\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1$ (the seed adjoint)
+* $\bar{\mathbold{y}}=\bar{\mathcal{L}}\frac{\partial\mathcal{L}}{\partial\mathbold{y}}$ (depends on the error function, which is somewhat complicated for PINNs)
+* $\bar{\mathbold{h}}=$
+
 TODO: Put in the actual adjoints I would use for the NN, then talk about vectorizing everything including the adjoints
 Note: This graph might be helpful in demonstrating the successors thing.
 ```mermaid
