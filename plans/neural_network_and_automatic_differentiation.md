@@ -144,6 +144,14 @@ flowchart LR
     bn((bn))
   end
 
+  subgraph Weights n+1
+    Wn1((Wn+1))
+  end
+
+  subgraph Biases n+1
+    bn1((bn+1))
+  end
+
   x --> z1
   W1 --> z1
   b1 --> z1
@@ -163,6 +171,8 @@ flowchart LR
   zn --> hn
 
   hn --> y
+  Wn1 --> y
+  bn1 --> y
 
   y --> loss
   true --> loss
@@ -172,12 +182,12 @@ Using the above formulas and the mathematical relationships defined in the [NN L
 * $\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1$ (the seed adjoint)
 * $\bar{\mathbf{y}}=\bar{\mathcal{L}}\frac{\partial\mathcal{L}}{\partial\mathbf{y}}$ (depends on the error function, which is somewhat complicated for PINNs)
 * $\bar{\mathbf{h}}_n=\mathbf{W}_n^T\bar{\mathbf{y}}$
-* $`\bar{\mathbf{W}}_n=\bar{\mathbf{y}}\mathbf{h}_{n-1}^T`$
-* $\bar{\mathbf{b}}_n=\bar{\mathbf{y}}$
-* $\bar{\mathbf{z}}_i=\bar{\mathcal{h}}_i\circ(1-\tanh^2(\mathbf{z}_i))$ where $\circ$ is component-wise multiplication
+* $`\bar{\mathbf{W}}_{n+1}=\bar{\mathbf{y}}\mathbf{h}_n^T`$
+* $`\bar{\mathbf{b}}_{n+1}=\bar{\mathbf{y}}`$
+* $\bar{\mathbf{z}}_i=\bar{\mathbf{h}}_i\circ(1-\tanh^2(\mathbf{z}_i))$ where $\circ$ is component-wise multiplication, and $(1-\tanh^2(\mathbf{z}_i))$ is the derivative of our activation function.
 * $`\bar{\mathbf{h}}_i=\mathbf{W}_{i+1}^T\bar{\mathbf{z}}_{i+1}`$ (for $i\neq n$)
-* $`\bar{\mathbf{W}}_i=\bar{\mathbf{z}}_i\mathbf{h}_{i-1}^T`$ (for $i\neq1,n$)
-* $\bar{\mathbf{b}}_i=\bar{\mathbf{z}}_i$ (for $i\neq1,n$)
+* $`\bar{\mathbf{W}}_i=\bar{\mathbf{z}}_i\mathbf{h}_{i-1}^T`$ (for $i\neq1$)
+* $\bar{\mathbf{b}}_i=\bar{\mathbf{z}}_i$ (for $i\neq1$)
 * $\bar{\mathbf{W}}_1=\bar{\mathbf{z}}_1\mathbf{x}^T$
 * $\bar{\mathbf{b}}_1=\bar{\mathbf{z}}_1$
 * $\bar{\mathbf{x}}=\mathbf{W}_1^T\bar{\mathbf{z}}_1$
