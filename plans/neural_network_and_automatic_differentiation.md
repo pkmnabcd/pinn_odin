@@ -52,6 +52,7 @@ For learning the concept and some implementation details: [Hugging face article]
 For providing actual equations and succinctly explaining the specifics of the reverse method: [the Wikipedia article](https://en.wikipedia.org/wiki/Automatic_differentiation#Reverse_accumulation)
 For applying the method to neural networks and the math of the vectorized version: [a tutorial by the U of Toronto CS department](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.cs.toronto.edu/~rgrosse/courses/csc2541_2022/tutorials/tut01.pdf&ved=2ahUKEwij1_HPxNaYAxXmB4AAHZKADVMQFnoECCIQAQ&usg=AOvVaw1M0_EAWd70u7o_w1uSdjLc).
 
+### Reverse-Mode AD Theory
 To use reverse-mode AD, you have to keep track of the operations involved with the calculations starting from the input nodes to the loss function (the forward pass).
 As you do the forward pass, you build a DAG graph of the 'elementary operations' that take place on the way.
 'Elementary operations' are things like addition, subtraction, or the application of a function.
@@ -181,7 +182,7 @@ flowchart LR
 Using the above formulas and the mathematical relationships defined in the [NN Layers Section](#defining-layers) and the diagram, we get the following adjoints (in approximately chronological order).
 * $\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1$ (the seed adjoint)
 * $\bar{\mathbf{y}}=\bar{\mathcal{L}}\frac{\partial\mathcal{L}}{\partial\mathbf{y}}$ (depends on the error function, which is somewhat complicated for PINNs)
-* $\bar{\mathbf{h}}_n=\mathbf{W}_n^T\bar{\mathbf{y}}$
+* $`\bar{\mathbf{h}}_n=\mathbf{W}_{n+1}^T\bar{\mathbf{y}}`$
 * $`\bar{\mathbf{W}}_{n+1}=\bar{\mathbf{y}}\mathbf{h}_n^T`$
 * $`\bar{\mathbf{b}}_{n+1}=\bar{\mathbf{y}}`$
 * $\bar{\mathbf{z}}_i=\bar{\mathbf{h}}_i\circ(1-\tanh^2(\mathbf{z}_i))$ where $\circ$ is component-wise multiplication, and $(1-\tanh^2(\mathbf{z}_i))$ is the derivative of our activation function.
@@ -191,3 +192,9 @@ Using the above formulas and the mathematical relationships defined in the [NN L
 * $\bar{\mathbf{W}}_1=\bar{\mathbf{z}}_1\mathbf{x}^T$
 * $\bar{\mathbf{b}}_1=\bar{\mathbf{z}}_1$
 * $\bar{\mathbf{x}}=\mathbf{W}_1^T\bar{\mathbf{z}}_1$
+
+These are the adjoints that we need to optimize the neural network.
+These will be computed in reverse-computation order.
+Once we have the adjoints for all the weights and biases, we use that information to adjust them such that the loss will decrease.
+
+### Reverse-Mode AD Implementation
