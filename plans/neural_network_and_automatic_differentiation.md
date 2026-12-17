@@ -98,7 +98,7 @@ flowchart LR
   end
 
   subgraph Hidden Layer 2
-    z1((z1))
+    z2((z2))
   end
 
   subgraph Other Hidden Layers
@@ -114,8 +114,7 @@ flowchart LR
   end
 
   subgraph Outputs
-    y1((y1))
-    y2((y2))
+    y((y))
   end
 
   subgraph Loss
