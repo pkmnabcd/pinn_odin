@@ -168,9 +168,16 @@ flowchart LR
   true --> loss
 ```
 
-Using the above formulas and the mathematical relationships defined in the [NN Layers Section](#defining-layers) and the diagram, we get the following adjoints.
+Using the above formulas and the mathematical relationships defined in the [NN Layers Section](#defining-layers) and the diagram, we get the following adjoints (in approximately chronological order).
 * $\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1$ (the seed adjoint)
 * $\bar{\mathbf{y}}=\bar{\mathcal{L}}\frac{\partial\mathcal{L}}{\partial\mathbf{y}}$ (depends on the error function, which is somewhat complicated for PINNs)
 * $\bar{\mathbf{h}}_n=\mathbf{W}_n^T\bar{\mathbf{y}}$
 * $`\bar{\mathbf{W}}_n=\bar{\mathbf{y}}\mathbf{h}_{n-1}^T`$
 * $\bar{\mathbf{b}}_n=\bar{\mathbf{y}}$
+* $\bar{\mathbf{z}}_i=\bar{\mathcal{h}}_i\circ(1-\tanh^2(\mathbf{z}_i))$ where $\circ$ is component-wise multiplication
+* $`\bar{\mathbf{h}}_i=\mathbf{W}_{i+1}^T\bar{\mathbf{z}}_{i+1}`$ (for $i\neq n$)
+* $`\bar{\mathbf{W}}_i=\bar{\mathbf{z}}_i\mathbf{h}_{i-1}^T`$ (for $i\neq1,n$)
+* $\bar{\mathbf{b}}_i=\bar{\mathbf{z}}_i$ (for $i\neq1,n$)
+* $\bar{\mathbf{W}}_1=\bar{\mathbf{z}}_1\mathbf{x}^T$
+* $\bar{\mathbf{b}}_1=\bar{\mathbf{z}}_1$
+* $\bar{\mathbf{x}}=\mathbf{W}_1^T\bar{\mathbf{z}}_1$
