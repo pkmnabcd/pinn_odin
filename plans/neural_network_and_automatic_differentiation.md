@@ -75,29 +75,42 @@ By the chain rule, if an intermediate result $w_i$ is used direcly in a later pa
 
 We can compute the adjoints starting from the seed adjoint $\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1$.
 Because of the structure of the neural network, instead of calculating all the adjoints individually, we can batch them with the same structure as was discussed in the [NN Layers Section](#defining-layers).
-This yields the following adjoint vectors.
 Say we have $n$ hidden layers in our neural network.
+The diagram below shows the structure of the computational graph, and demonstrates the successors of each layer and set of properties.
 * $\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1$ (the seed adjoint)
-* $\bar{\mathbold{y}}=\bar{\mathcal{L}}\frac{\partial\mathcal{L}}{\partial\mathbold{y}}$ (depends on the error function, which is somewhat complicated for PINNs)
-* $\bar{\mathbold{h}}=$
+* $\bar{\mathbf{y}}=\bar{\mathcal{L}}\frac{\partial\mathcal{L}}{\partial\mathbf{y}}$ (depends on the error function, which is somewhat complicated for PINNs)
+* $\bar{\mathbf{h}_n}=$
 
 TODO: Put in the actual adjoints I would use for the NN, then talk about vectorizing everything including the adjoints
 Note: This graph might be helpful in demonstrating the successors thing.
 ```mermaid
 flowchart LR
-  subgraph Inputs
-    x1((x1))
-    x2((x2))
+  subgraph Inputs Vector
+    x((x))
   end
 
-  subgraph Hidden Layer
+  subgraph Hidden Layer 1
     z1((z1))
-    z2((z2))
   end
 
-  subgraph Activations
+  subgraph Activations 1
     h1((h1))
-    h2((h2))
+  end
+
+  subgraph Hidden Layer 2
+    z1((z1))
+  end
+
+  subgraph Other Hidden Layers
+    dots([ ... ])
+  end
+
+  subgraph Hidden Layer n
+    zn((zn))
+  end
+
+  subgraph Activations n
+    hn((hn))
   end
 
   subgraph Outputs
@@ -105,36 +118,53 @@ flowchart LR
     y2((y2))
   end
 
-  subgraph Weights
-    w11((w11))
-    w12((w12))
-    w21((w21))
-    w22((w22))
+  subgraph Loss
+    loss((loss))
   end
 
-  subgraph Biases
+  subgraph Weights 1
+    w1((w1))
+  end
+
+  subgraph Biases 1
     b1((b1))
+  end
+
+  subgraph Weights 2
+    w2((w2))
+  end
+
+  subgraph Biases 2
     b2((b2))
   end
 
-  x1 --> z1
-  x1 --> z2
-  x2 --> z1
-  x2 --> z2
+  subgraph Weights n
+    wn((wn))
+  end
 
-  w11 --> z1
-  w12 --> z2
-  w21 --> z1
-  w22 --> z2
+  subgraph Biases n
+    bn((bn))
+  end
 
+  x --> z1
+  w1 --> z1
   b1 --> z1
-  b2 --> z2
 
   z1 --> h1
-  z2 --> h2
 
-  h1 --> y1
-  h1 --> y2
-  h2 --> y1
-  h2 --> y2
+  h1 --> z2
+  w2 --> z2
+  b2 --> z2
+
+  z2 -.-> dots
+
+  dots -.-> zn
+  wn --> zn
+  bn --> zn
+
+  zn --> hn
+
+  hn --> y
+
+  y --> loss
 ```
