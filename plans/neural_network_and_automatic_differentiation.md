@@ -96,7 +96,7 @@ flowchart LR
     z2((z2))
   end
 
-  subgraph Other Hidden Layers
+  subgraph Other Hidden Layers and Activations
     dots([ ... ])
   end
 
@@ -108,12 +108,16 @@ flowchart LR
     hn((hn))
   end
 
-  subgraph Outputs
+  subgraph NN Outputs
     y((y))
   end
 
   subgraph Loss
     loss((loss))
+  end
+
+  subgraph True Outputs
+    true((true))
   end
 
   subgraph Weights 1
@@ -161,9 +165,12 @@ flowchart LR
   hn --> y
 
   y --> loss
+  true --> loss
 ```
 
 Using the above formulas and the mathematical relationships defined in the [NN Layers Section](#defining-layers) and the diagram, we get the following adjoints.
 * $\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1$ (the seed adjoint)
 * $\bar{\mathbf{y}}=\bar{\mathcal{L}}\frac{\partial\mathcal{L}}{\partial\mathbf{y}}$ (depends on the error function, which is somewhat complicated for PINNs)
-* $\bar{\mathbf{h}}_n=$
+* $\bar{\mathbf{h}}_n=\mathbf{W}_n^T\bar{\mathbf{y}}$
+* $`\bar{\mathbf{W}}_n=\bar{\mathbf{y}}\mathbf{h}_{n-1}^T`$
+* $\bar{\mathbf{b}}_n=\bar{\mathbf{y}}$
