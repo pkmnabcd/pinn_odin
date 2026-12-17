@@ -77,12 +77,7 @@ We can compute the adjoints starting from the seed adjoint $\bar{\mathcal{L}}=\f
 Because of the structure of the neural network, instead of calculating all the adjoints individually, we can batch them with the same structure as was discussed in the [NN Layers Section](#defining-layers).
 Say we have $n$ hidden layers in our neural network.
 The diagram below shows the structure of the computational graph, and demonstrates the successors of each layer and set of properties.
-* $\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1$ (the seed adjoint)
-* $\bar{\mathbf{y}}=\bar{\mathcal{L}}\frac{\partial\mathcal{L}}{\partial\mathbf{y}}$ (depends on the error function, which is somewhat complicated for PINNs)
-* $\bar{\mathbf{h}_n}=$
 
-TODO: Put in the actual adjoints I would use for the NN, then talk about vectorizing everything including the adjoints
-Note: This graph might be helpful in demonstrating the successors thing.
 ```mermaid
 flowchart LR
   subgraph Inputs Vector
@@ -122,7 +117,7 @@ flowchart LR
   end
 
   subgraph Weights 1
-    w1((w1))
+    W1((W1))
   end
 
   subgraph Biases 1
@@ -130,7 +125,7 @@ flowchart LR
   end
 
   subgraph Weights 2
-    w2((w2))
+    W2((W2))
   end
 
   subgraph Biases 2
@@ -138,7 +133,7 @@ flowchart LR
   end
 
   subgraph Weights n
-    wn((wn))
+    Wn((Wn))
   end
 
   subgraph Biases n
@@ -146,19 +141,19 @@ flowchart LR
   end
 
   x --> z1
-  w1 --> z1
+  W1 --> z1
   b1 --> z1
 
   z1 --> h1
 
   h1 --> z2
-  w2 --> z2
+  W2 --> z2
   b2 --> z2
 
   z2 -.-> dots
 
   dots -.-> zn
-  wn --> zn
+  Wn --> zn
   bn --> zn
 
   zn --> hn
@@ -167,3 +162,8 @@ flowchart LR
 
   y --> loss
 ```
+
+Using the above formulas and the mathematical relationships defined in the [NN Layers Section](#defining-layers) and the diagram, we get the following adjoints.
+* $\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1$ (the seed adjoint)
+* $\bar{\mathbf{y}}=\bar{\mathcal{L}}\frac{\partial\mathcal{L}}{\partial\mathbf{y}}$ (depends on the error function, which is somewhat complicated for PINNs)
+* $\bar{\mathbf{h}}_n=$
