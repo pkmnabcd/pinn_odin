@@ -197,3 +197,12 @@ These will be computed in reverse-computation order.
 Once we have the adjoints for all the weights and biases, we use that information to adjust them such that the loss will decrease.
 
 ### Reverse-Mode AD Implementation
+I will implement the calculations of the forward pass and backpropagation by using a tape data structure inspired by the Wengert List.
+This data structure is essentially a list of inputs, outputs, intermediate calculations, and the operations that happen in between.
+The tape values be structs that involve tagged unions so that we can efficiently store different things for operations and values.
+Values stored in the tape (like inputs, intermediate values, and outputs) store slices (pointer and length) of the vectorized values and adjoints.
+Operations stored in the tape (like the linear combinations of inputs, weights, and biases) store the indexes in the tape of the inputs and outputs.
+These can be unary, binary, ternary, etc operators, so it must store possibly several indices.
+In the forward pass, you add these values and operations to the tape as you do the processing for the forward pass.
+Once the forward pass completes, the backward pass involves setting the loss function's adjoint to 1.0 and then going backwards in the tape doing the adjoint calculations for the INPUT values in the forward pass (since they depend on the forward pass's OUTPUT's adjoint).
+The different calculations for the forward and backwards passes will be handled just with switch statements in the functions that call them.
