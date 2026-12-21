@@ -99,7 +99,7 @@ Once you expand the polynomials and truncate $\epsilon^i$ terms for $i>2$, then 
 ```math
 \implies(J_{x_0}^2(f\circ g))(\epsilon)=f_0+f_1c_1\epsilon+(f_1c_2+f_2c_1^2)\epsilon^2
 ```
-Recalling that $f_i=\frac{1}{i!}f^{(i)}(c_0)$,
+Recalling that $`f_i=\frac{1}{i!}f^{(i)}(c_0)`$,
 ```math
 \implies(J_{x_0}^2(f\circ g))(\epsilon)=f(c_0)+f'(c_0)c_1\epsilon+(f'(c_0)c_2+\frac{f''(c_0)}{2}c_1^2)\epsilon^2
 ```
