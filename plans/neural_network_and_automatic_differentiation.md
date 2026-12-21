@@ -116,6 +116,35 @@ This is how we will propagate the derivatives forward until we calculate $y$'s j
 Now that we have that math finished, we must discuss how to apply this jet method to our use cases.
 
 ### The Jets of Our Functions
+The two functions that are needed to go from $dx/dx$ to $dy/dx$ in the forward passes are a lienar function and the activation function.
+We also will use vectorized inputs, linear layers, and activation layers.
+
+#### Linear Layers
+The linear layers have the form:
+$$\mathbf{z}=\mathbf{W}\mathbf{a}+\mathbf{b}$$
+$\mathbf{W}$ is the weights matrix that is optimized by gradient descent, and $\mathbf{b}$ is the bias vector that is also optimized by gradient descent.
+$\mathbf{z}$ depends on the input $\mathbf{a}$, which can be the input variables or the previous activation function.
+For a given variable $a\in\mathbf{a}$, there are saved the taylor coefficients $a_0$, $a_1$, and $a_2$.
+For a given output $z\in\mathbf{z}$, there are saved the taylor coefficients $z_0$, $z_1$, and $z_2$.
+Through the derivatives and coefficient definitions, these are related by the following.
+* $`z_0=\sum_cW_{r,c}(a_c)_0+b_r`$
+* $`z_1=\sum_cW_{r,c}(a_c)_1`$
+* $`z_2=\sum_cW_{r,c}(a_c)_2`$
+In the vectorized practice, this becomes
+* $`\mathbf{z}_0=\mathbf{W}_{r,c}\mathbf{a}_0+\matbf{b}`$
+* $`\mathbf{z}_1=\mathbf{W}_{r,c}\mathbf{a}_1`$
+* $`\mathbf{z}_2=\mathbf{W}_{r,c}\mathbf{a}_2`$
+
+#### Activation Layers
+The activation function we use is the $\tanh$ function.
+This is applied element-wise to the input vector.
+We know that this function has the following derivatives.
+* $\tanh'(x)=1-\tanh^2(x)$
+* $\tanh''(x)=-2\tanh(x)\tanh'(x)$
+This yields the following Taylor jet coefficients when applied to the above derivation (given an input $\mathbf{z}$ and an output $\mathbf{h}$), where everything is done element-wise.
+* $\mathbf{h}_0=\tanh(\mathbf{z}_0)$
+* $\mathbf{h}_1=(1-\tanh^2(\mathbf{z}_0)\odot\mathbf{z}_1$
+* $\mathbf{h}_2=(1-\tanh^2(\mathbf{z}_0)\odot\mathbf{z}_2-\tanh(\mathbf{z}_0)(1-\tanh^2(\mathbf{z}_0))\odot\mathbf{z}_1$
 
 ## Gradient Descent Derivatives: Reverse-Mode Automatic Differentiation
 For the gradient descent process, we need the derivatives of the loss function $\mathcal{L}$ with respect to each weight and bias parameter.
