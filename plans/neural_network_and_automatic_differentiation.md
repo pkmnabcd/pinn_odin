@@ -68,6 +68,9 @@ where
 f_i=\frac{f^{(i)}}{i!}
 ```
 
+An important property of jets is that if two functions $f\colon\mathbb{R}^m\to\mathbb{R}^\ell$ and $g\colon\mathbb{R}^n\to\mathbb{R}^m$ are composed like $f\circ g\colon\mathbb{R}^n\to\mathbb{R}^\ell$, then their jets are composed with the following property because of the chain rule.
+
+$$J_0^kf\circ J_0^kg=J_0^k(f\circ g)$$
 
 ## Gradient Descent Derivatives: Reverse-Mode Automatic Differentiation
 For the gradient descent process, we need the derivatives of the loss function $\mathcal{L}$ with respect to each weight and bias parameter.
