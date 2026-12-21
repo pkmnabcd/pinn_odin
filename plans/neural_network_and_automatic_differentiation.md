@@ -41,7 +41,33 @@ The derivatives in gradient descent are $\frac{\partial\mathcal{L}}{\partial w_i
 These are essentially the effect that each weight and bias value has on the loss function, and optimizing the NN involves adjusting the weight and bias values to minimize $\mathcal{L}$.
 These two classes of derivatives require two different methods to calculate.
 
-## Physics Derivatives: METHOD
+## Physics Derivatives: Forward-Mode Automatic Differentiation with Truncated Taylor Jets
+For the loss functions in PINNs, we need the derivative of the outputs $y$ with respect to the inputs $x$.
+We can use forward-mode automatic differentiation to calculate these $dy/dx$ derivatives for $n$ inputs in $n$ forward passes.
+In physics, we often need both first and second-order derivatives, so we can't just use the normal forward-pass differentiation.
+We will make use of truncated taylor jets in order to get higher-order derivatives.
+Most of my information comes from the [Jet Wikipedia Page](https://en.wikipedia.org/wiki/Jet_(mathematics)).
+
+### Jets
+In math, a jet is an operation that takes a differentiable function $f$ and produces an abstract polynomial, the Taylor polynomial (truncated Taylor series) of $f$, at each point of its domain.
+A $k$-jet of $f$ at $x_0$ is defined as the following polynomial.
+```math
+(J_{x_0}^kf)(\epsilon)=\sum_{i=0}^k\frac{f^{(i)}(x_0)}{i!}\epsilon^i
+```
+or
+```math
+(J_{x_0}^kf)(\epsilon)=f(x_0)+f'(x_0)\epsilon+\frac{f''(x_0)}{2!}\epsilon^2+\dots+\frac{f^{(k)}(x_0)}{k!}\epsilon^k
+```
+
+We can further simplify the representation by gathering the taylor polynomial coefficients.
+```math
+(J_{x_0}^kf)(\epsilon)=f_0+f_1\epsilon+f_2\epsilon^2+\dots+f_k\epsilon^k
+```
+where
+```math
+f_i=\frac{f^{(i)}}{i!}
+```
+
 
 ## Gradient Descent Derivatives: Reverse-Mode Automatic Differentiation
 For the gradient descent process, we need the derivatives of the loss function $\mathcal{L}$ with respect to each weight and bias parameter.
