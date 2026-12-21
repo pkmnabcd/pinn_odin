@@ -156,12 +156,13 @@ We should be able to use the same NN repeatedly throughout the repeated forward 
 Each pass, we will initialize the input array's coefficients with the following data.
 Assume there are $n$ inputs and we're doing input $i$'s forward pass.
 * $\mathbf{x}_0=\mathbf{x}$ (initialize $x_0$ with the input value)
-* $\mathbf{x}_1=\hat{i}$ (init with zeros except for input $i$'s which is 1.0)
+* $\mathbf{x}_1=\mathbf{i}$ (init with zeros except for input $i$'s which is 1.0)
 * $\mathbf{x}_2=\mathbf{0}$ (init with all zeros)
 
 Each forward pass, change which $x_1$ value is 1.0.
 
 After each pass is finished ($y$ is calculated), we extract the derivatives for each $y$, and for just one $x$ by the following relation:
+* $y=y_0$
 * $\frac{dy}{dx}=y_1$
 * $\frac{d^2y}{dx^2}=2y_2$
 
