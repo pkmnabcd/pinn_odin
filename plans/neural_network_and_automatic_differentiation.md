@@ -148,6 +148,25 @@ This yields the following Taylor jet coefficients when applied to the above deri
 * $\mathbf{h}_1=(1-\tanh^2(\mathbf{z}_0)\odot\mathbf{z}_1$
 * $\mathbf{h}_2=(1-\tanh^2(\mathbf{z}_0)\odot\mathbf{z}_2-\tanh(\mathbf{z}_0)(1-\tanh^2(\mathbf{z}_0))\odot\mathbf{z}_1$
 
+### Forward-Mode AD Jets Implementation
+We will use the derived formulas for the Taylor jets and save the coefficients in the variables in the Tape discussed in the final section below.
+For each dataset example, we will have to do a forward pass one time for each input variable.
+So, if there are $n$ input variables, then we have to do $n$ forward passes to get all the $dy/dx$ data we need in order to calculate the loss function and do backpropagation.
+We should be able to use the same NN repeatedly throughout the repeated forward passes as long as we save the $y$ Taylor coefficients (or calculate the derivatives) after each pass.
+Each pass, we will initialize the input array's coefficients with the following data.
+Assume there are $n$ inputs and we're doing input $i$'s forward pass.
+* $\mathbf{x}_0=\mathbf{x}$ (initialize $x_0$ with the input value)
+* $\mathbf{x}_1=\hat{i}$ (init with zeros except for input $i$'s which is 1.0)
+* $\mathbf{x}_2=\mathbf{0}$ (init with all zeros)
+
+Each forward pass, change which $x_1$ value is 1.0.
+
+After each pass is finished ($y$ is calculated), we extract the derivatives for each $y$, and for just one $x$ by the following relation:
+* $\frac{dy}{dx}=y_1$
+* $\frac{d^2y}{dx^2}=2y_2$
+
+Once you do that for each input variable, you have the derivatives needed for the loss function.
+
 ## Gradient Descent Derivatives: Reverse-Mode Automatic Differentiation
 For the gradient descent process, we need the derivatives of the loss function $\mathcal{L}$ with respect to each weight and bias parameter.
 This can be obtained with one pass using the reverse-mode automatic differentiation (reverse-mode AD) method.
