@@ -49,6 +49,7 @@ We will make use of truncated taylor jets in order to get higher-order derivativ
 Most of my information comes from the [Jet Wikipedia Page](https://en.wikipedia.org/wiki/Jet_(mathematics)).
 
 ### Jets
+#### Definition
 In math, a jet is an operation that takes a differentiable function $f$ and produces an abstract polynomial, the Taylor polynomial (truncated Taylor series) of $f$, at each point of its domain.
 A $k$-jet of $f$ at $x_0$ is defined as the following polynomial.
 ```math
@@ -65,12 +66,52 @@ We can further simplify the representation by gathering the taylor polynomial co
 ```
 where
 ```math
-f_i=\frac{f^{(i)}}{i!}
+f_i=\frac{f^{(i)}(x_0)}{i!}
 ```
 
+#### Composition
 An important property of jets is that if two functions $f\colon\mathbb{R}^m\to\mathbb{R}^\ell$ and $g\colon\mathbb{R}^n\to\mathbb{R}^m$ are composed like $f\circ g\colon\mathbb{R}^n\to\mathbb{R}^\ell$, then their jets are composed with the following property because of the chain rule.
 
-$$J_0^kf\circ J_0^kg=J_0^k(f\circ g)$$
+```math
+J_{g(x_0)}^kf\circ J_{x_0}^kg=J_{x_0}^k(f\circ g)$$
+```
+So, if you find the composition of two jets, then that is the same as finding the jet of a composition.
+These properties of jets are vital for efficiently finding our neural network's $dy/dx$ values at $x_0$.
+
+### The Usage of Jets
+A neural network involves a lot of compositions of functions that take the input and turn it into the output.
+Say that we have some intermediate results in the neural network.
+This represents a composition of functions starting from the input variable $x=x_0$.
+If we only want second-order derivatives, then we only keep $\epsilon$ terms up to $\epsilon^2$ ($k=2$).
+Call the jet $c=c_0+c_1\epsilon+c_2\epsilon^2$, where the coefficients $c_i$ are as defined above.
+If you want to apply a function $f$ to $c_0=c(x_0)$, then use the composition property to get the composed jet centered around $c_0=c(x_0)$.
+```math
+(J_{c_0}^2f)(\delta)=f_0+f_1\delta+f_2\delta^2
+```
+where $\delta$ is the offset from $c_0$, and thus $\delta=c_1\epsilon+c_2\epsilon^2$, and similar to $c$ above, $f_i=\frac{1}{i!}f^{(i)}(c_0)$.
+```math
+(J_{x_0}^2(f\circ g))(\epsilon)=(J_{x_0}^2f)(\delta)\circ(J_{x_0}^2g)(\epsilon)
+```
+```math
+\implies(J_{x_0}^2(f\circ g))(\epsilon)=f_0+f_1(c_1\epsilon+c_2\epsilon^2)+f_2(c_1\epsilon+c_2\epsilon^2)^2
+```
+Once you expand the polynomials and truncate $\epsion^i$ terms for $i>2$, then you get the following result.
+```math
+\implies(J_{x_0}^2(f\circ g))(\epsilon)=f_0+f_1c_1\epsilon+(f_1c_2+f_2c_1^2)\epsilon^2
+```
+Recalling that $f_i=\frac{f^{(i)}(c_0)}{i!}$,
+```math
+\implies(J_{x_0}^2(f\circ g))(\epsilon)=f(c_0)+f'(c_0)c_1\epsilon+(f'(c_0)c_2+\frac{f''(c_0)}{2}c_1^2)\epsilon^2
+```
+This all yields the composition's coefficients:
+* $(f\circ c)_0=f(c_0)$
+* $(f\circ c)_1=f'(c_0)c_1$
+* $(f\circ c)_2=f'(c_0)c_2+\frac{1}{2}f''(c_0)c_1^2$
+This is how we will propagate the derivatives forward until we calculate $y$'s jet $J_{x_0}^2y)(\epsilon)$, at which point we will use the coefficients' relation to the derivatives (described above).
+
+Now that we have that math finished, we must discuss how to apply this jet method to our use cases.
+
+### The Jets of Our Functions
 
 ## Gradient Descent Derivatives: Reverse-Mode Automatic Differentiation
 For the gradient descent process, we need the derivatives of the loss function $\mathcal{L}$ with respect to each weight and bias parameter.
