@@ -130,10 +130,11 @@ Through the derivatives and coefficient definitions, these are related by the fo
 * $`z_0=\sum_cW_{r,c}(a_c)_0+b_r`$
 * $`z_1=\sum_cW_{r,c}(a_c)_1`$
 * $`z_2=\sum_cW_{r,c}(a_c)_2`$
+
 In the vectorized practice, this becomes
-* $`\mathbf{z}_0=\mathbf{W}_{r,c}\mathbf{a}_0+\matbf{b}`$
-* $`\mathbf{z}_1=\mathbf{W}_{r,c}\mathbf{a}_1`$
-* $`\mathbf{z}_2=\mathbf{W}_{r,c}\mathbf{a}_2`$
+* $`\mathbf{z}_0=\mathbf{W}\mathbf{a}_0+\mathbf{b}`$
+* $`\mathbf{z}_1=\mathbf{W}\mathbf{a}_1`$
+* $`\mathbf{z}_2=\mathbf{W}\mathbf{a}_2`$
 
 #### Activation Layers
 The activation function we use is the $\tanh$ function.
@@ -141,6 +142,7 @@ This is applied element-wise to the input vector.
 We know that this function has the following derivatives.
 * $\tanh'(x)=1-\tanh^2(x)$
 * $\tanh''(x)=-2\tanh(x)\tanh'(x)$
+
 This yields the following Taylor jet coefficients when applied to the above derivation (given an input $\mathbf{z}$ and an output $\mathbf{h}$), where everything is done element-wise.
 * $\mathbf{h}_0=\tanh(\mathbf{z}_0)$
 * $\mathbf{h}_1=(1-\tanh^2(\mathbf{z}_0)\odot\mathbf{z}_1$
