@@ -73,7 +73,7 @@ f_i=\frac{f^{(i)}(x_0)}{i!}
 An important property of jets is that if two functions $f\colon\mathbb{R}^m\to\mathbb{R}^\ell$ and $g\colon\mathbb{R}^n\to\mathbb{R}^m$ are composed like $f\circ g\colon\mathbb{R}^n\to\mathbb{R}^\ell$, then their jets are composed with the following property because of the chain rule.
 
 ```math
-J_{g(x_0)}^kf\circ J_{x_0}^kg=J_{x_0}^k(f\circ g)$$
+J_{g(x_0)}^kf\circ J_{x_0}^kg=J_{x_0}^k(f\circ g)
 ```
 So, if you find the composition of two jets, then that is the same as finding the jet of a composition.
 These properties of jets are vital for efficiently finding our neural network's $dy/dx$ values at $x_0$.
@@ -95,18 +95,19 @@ where $\delta$ is the offset from $c_0$, and thus $\delta=c_1\epsilon+c_2\epsilo
 ```math
 \implies(J_{x_0}^2(f\circ g))(\epsilon)=f_0+f_1(c_1\epsilon+c_2\epsilon^2)+f_2(c_1\epsilon+c_2\epsilon^2)^2
 ```
-Once you expand the polynomials and truncate $\epsion^i$ terms for $i>2$, then you get the following result.
+Once you expand the polynomials and truncate $\epsilon^i$ terms for $i>2$, then you get the following result.
 ```math
 \implies(J_{x_0}^2(f\circ g))(\epsilon)=f_0+f_1c_1\epsilon+(f_1c_2+f_2c_1^2)\epsilon^2
 ```
-Recalling that $f_i=\frac{f^{(i)}(c_0)}{i!}$,
+Recalling that $f_i=\frac{1}{i!}f^{(i)}(c_0)$,
 ```math
 \implies(J_{x_0}^2(f\circ g))(\epsilon)=f(c_0)+f'(c_0)c_1\epsilon+(f'(c_0)c_2+\frac{f''(c_0)}{2}c_1^2)\epsilon^2
 ```
 This all yields the composition's coefficients:
 * $(f\circ c)_0=f(c_0)$
 * $(f\circ c)_1=f'(c_0)c_1$
-* $(f\circ c)_2=f'(c_0)c_2+\frac{1}{2}f''(c_0)c_1^2$
+* $`(f\circ c)_2=f'(c_0)c_2+\frac{1}{2}f''(c_0)c_1^2`$
+
 This is how we will propagate the derivatives forward until we calculate $y$'s jet $J_{x_0}^2y)(\epsilon)$, at which point we will use the coefficients' relation to the derivatives (described above).
 
 Now that we have that math finished, we must discuss how to apply this jet method to our use cases.
