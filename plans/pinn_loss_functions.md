@@ -6,6 +6,7 @@ I have already discussed at length the structure of the neural network itself an
 # PINN Loss Functions
 Here, I will explain the different loss functions, their purposes, and when they may apply.
 I will also calculate their derivatives with respect to the output variables $y$ so that those can be used in the backpropagation.
+My main source for this is [this paper](https://www.sciencedirect.com/science/article/abs/pii/S0021999118307125).
 
 # Input, Output, and Processing Implementation Details
-Here, I will explain how these systems will be implemented
+Here, I will explain how these systems will be implemented.
