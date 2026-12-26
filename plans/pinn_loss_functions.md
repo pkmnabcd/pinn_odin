@@ -16,7 +16,7 @@ For some dataset denoted with a subscript $s$, time values $t_s^i$, space values
     * $`MSE_0=\frac{1}{N_0}\sum_{i=1}^{N_0}|h(0,\mathbf{x}_0^i)-h_0^i|^2`$
     * where there are $N_0$ values in your initial-data dataset, $h_0^i$ are the initial values defined by some function of space.
 * $MSE_p$: Periodic Boundary Conditions ($s=p$)
-    * $`MSE_p=\frac{1}{N_p}\sum_{i=1}^{N_p}|h(t_p^i,\mathbf{x}_{p_1}}^i)-h(t_p^i,\mathbf{x}_{p_2}}^i)|^2`$
+    * $`MSE_p=\frac{1}{N_p}\sum_{i=1}^{N_p}|h(t_p^i,\mathbf{x}_{p_1}^i)-h(t_p^i,\mathbf{x}_{p_2}^i)|^2`$
     * where there are $N_p$ values in your periodic boundary-condition dataset, and for all time there is some boundary condition $h(t,\mathbf{x}_1)=h(t,\mathbf{x}_2)$
 * $MSE_b$: Function Boundary Conditions ($s=b$)
     * $`MSE_b=\frac{1}{N_b}\sum_{i=1}^{N_b}|h(t_b^i,\mathbf{x}_b^i)-h_b^i|^2`$
