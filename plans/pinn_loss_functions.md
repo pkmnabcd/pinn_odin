@@ -37,12 +37,17 @@ So the actual loss function is the following.
 $$\mathcal{L}=\sum_sw_sE_s$$
 
 ## Derivatives
+The automatic differentiation is seeded with the following derivative of the loss function with respect to itself.
+$$\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1.0$$
+Since the total loss function is composed of possibly several sub-loss functions, in order to get the derivative of the total loss with respect to the output variables, the adjoints of the sub-loss functions are required.
+By the definitions explained in `plans/neural_network_and_automatic_differentiation.md`, the adjoint of each sub-loss function is the following.
+$$\bar{E}_s=\bar{\mathcal{L}}\frac{\partial\mathcal{L}}{\partial E_s}=\bar{\mathcal{L}}w_s$$
 For use in the gradient-descent algorithm, we must calculate for each output variable in the equation the derivative of the loss function with respect to that output variable.
-This implies the following loss function derivatives.
+Since the output variables $\mathbf{y}$ input into the sub-loss functions, this implies that the sub-loss functions are the descendents of $\mathcal{y}$ in the computational graph.
+Thus, $\mathbf{y}$'s adjoint is the following.
+$$\bar{\mathbf{y}}=\sum_s\bar{E}_s\frac{\partial E_s}{\partial\mathbf{y}}$$
 
-$$\frac{\partial\mathcal{L}}{\partial y_i}=\sum_sw_s\frac{\partial E_s}{\partial y_i}$$
-
-Some loss functions depend on just one output variable, while some depend on others.
+Some sub-loss functions depend on just one output variable, while some depend on others.
 So, we will have to account for that and treat all the cases.
 
 ### Single-Variable Loss Functions
