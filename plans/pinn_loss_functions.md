@@ -40,7 +40,7 @@ $$\mathcal{L}=\sum_sw_sE_s$$
 For use in the gradient-descent algorithm, we must calculate for each output variable in the equation the derivative of the loss function with respect to that output variable.
 This implies the following loss function derivatives.
 
-$$\frac{\partial\mathcal{L}}{\partial y_i}=w_s\sum_s\frac{\partial E_s}{\partial y_i}$$
+$$\frac{\partial\mathcal{L}}{\partial y_i}=\sum_sw_s\frac{\partial E_s}{\partial y_i}$$
 
 Some loss functions depend on just one output variable, while some depend on others.
 So, we will have to account for that and treat all the cases.
