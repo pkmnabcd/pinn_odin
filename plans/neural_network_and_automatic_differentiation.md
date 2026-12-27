@@ -331,3 +331,4 @@ These can be unary, binary, ternary, etc operators, so it must store possibly se
 In the forward pass, you add these values and operations to the tape as you do the processing for the forward pass.
 Once the forward pass completes, the backward pass involves setting the loss function's adjoint to 1.0 and then going backwards in the tape doing the adjoint calculations for the INPUT values in the forward pass (since they depend on the forward pass's OUTPUT's adjoint).
 The different calculations for the forward and backwards passes will be handled just with switch statements in the functions that call them.
+The adjoint values should be initialized to 0.0 for all but the loss function(s) and adjoints should add to that value so that the affects of multiple variables can be added.
