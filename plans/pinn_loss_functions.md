@@ -61,20 +61,24 @@ The following is the derivative at $t=0$ at initial data point $\mathbf{x}_0^i$ 
 
 $$\frac{\partial{E_0}}{\partial y_0}=2(y(0,\mathbf{x}_0^i)-y_0^i)$$
 
-For the other output variables $y_i$ not associated with the initial value, the derivative is the following.
+For the other output variables $y_j$ not associated with the initial value, the derivative is the following.
 
-$$\frac{\partial{E_0}}{\partial y_i}=0$$
+$$\frac{\partial{E_0}}{\partial y_j}=0$$
 
 #### Periodic Boundary Conditions
+Periodic boundary conditions involve checking two different points ($y(t_p^i,\mathbf{x}_1^i$ and $y(t_p^i,\mathbf{x}_2^i$) against one another, so an extra forward pass is needed to get the outputs $\mathbf{y}$ for both points.
+Once both sets of outputs are calculated, the loss functions can be calculated, and the backpropagation adjoints can be calculated with the following.
+
+TODO: Insert details about the two different derivatives and then how the different derivatives contribute to the different backpropagations
 
 #### Function Boundary Conditions
 The following is the derivative at $t_b^i$ at boundary data point $\mathbf{x}_b^i$ of the boundary condition error $E_b$ with respect to the associated output variable $y_b$ is the following.
 
 $$\frac{\partial{E_b}}{\partial y_b}=2(y(t_b^i,\mathbf{x}_b^i)-y_b^i)$$
 
-For the other output variables $y_i$ not associated with the boundary value, the derivative is the following.
+For the other output variables $y_j$ not associated with the boundary value, the derivative is the following.
 
-$$\frac{\partial{E_b}}{\partial y_i}=0$$
+$$\frac{\partial{E_b}}{\partial y_j}=0$$
 
 # Input, Output, and Processing Implementation Details
 Here, I will explain how these systems will be implemented.
