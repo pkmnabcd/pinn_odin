@@ -59,11 +59,11 @@ So, we will have to account for that and treat all the cases.
 #### Initial Value
 First, the following is the derivative at $t=0$ at initial data point $\mathbf{x}_0^i$ of the initial condition error $E_0$ with respect to the associated output variable $y_0$ is the following.
 
-$$\frac{\partial{E_0}{\partial y_0}}=2(y(0,\mathbf{x}_0^i)-y_0^i)$$
+$$\frac{\partial{E_0}}{\partial y_0}=2(y(0,\mathbf{x}_0^i)-y_0^i)$$
 
 For the other output variables $y_i$ not associated with the initial value, the derivative is the following.
 
-$$\frac{\partial{E_0}{\partial y_i}}=0$$
+$$\frac{\partial{E_0}}{\partial y_i}=0$$
 
 #### Boundary Conditions
 
