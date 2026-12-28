@@ -11,22 +11,22 @@ I will support the use of datasets that use one, several, or all the error funct
 
 ## Loss Functions
 There are many loss functions that may be summed into the total loss function for some data point $i$.
-For some data point $i$ in a dataset denoted with a subscript $s$, time values $t_s^i$, space values $\mathbf{x}_s^i$, solution values $h_s^i$, and a neural network output value $h(t,\mathbf{x})$, the following are the currently supported loss functions.
+For some data point $i$ in a dataset denoted with a subscript $s$, time values $t_s^i$, space values $\mathbf{x}_s^i$, solution output values $y_s^i$, and a neural network output value $y(t,\mathbf{x})$, the following are the currently supported loss functions.
 * $E_0$: Initial Conditions ($s=0$)
-    * $`E_0=(h(0,\mathbf{x}_0^i)-h_0^i)^2`$
-    * where $h_0^i$ is the initial value defined by some function of space.
+    * $`E_0=(y(0,\mathbf{x}_0^i)-y_0^i)^2`$
+    * where $y_0^i$ is the initial value defined by some function of space.
 * $E_p$: Periodic Boundary Conditions ($s=p$)
-    * $`E_p=(h(t_p^i,\mathbf{x}_{p_1}^i)-h(t_p^i,\mathbf{x}_{p_2}^i))^2`$
-    * where for all time there is some boundary condition $h(t,\mathbf{x}_1)=h(t,\mathbf{x}_2)$
+    * $`E_p=(y(t_p^i,\mathbf{x}_{p_1}^i)-y(t_p^i,\mathbf{x}_{p_2}^i))^2`$
+    * where for all time there is some boundary condition $y(t,\mathbf{x}_1)=y(t,\mathbf{x}_2)$
 * $E_b$: Function Boundary Conditions ($s=b$)
-    * $`E_b=(h(t_b^i,\mathbf{x}_b^i)-h_b^i)^2`$
-    * where $h_b^i$ is a boundary value defined by some function of space and time.
+    * $`E_b=(y(t_b^i,\mathbf{x}_b^i)-y_b^i)^2`$
+    * where $y_b^i$ is a boundary value defined by some function of space and time.
 * $E_e$: Equation Satisfying ($s=e$)
     * $`E_e=(f(t_e^i,\mathbf{x}_e^i))^2`$
     * where $f(t,\mathbf{x})$ is the residual, or just the differential equation all set to one side with the other side of the equation being zero
 * $E_d$: Data Value Coincidence ($s=d$)
-    * $`E_d=(h(t_d^i,\mathbf{x}_d^i)-h_d^i)^2`$
-    * where $h_d^i$ is a measured (not calculated by the neural network) value of $h(t_d^i,\mathbf{x}_d^i)$
+    * $`E_d=(y(t_d^i,\mathbf{x}_d^i)-y_d^i)^2`$
+    * where $y_d^i$ is a measured (not calculated by the neural network) value of $y(t_d^i,\mathbf{x}_d^i)$
 
 ## Combining Loss Functions
 Each data point could use a different set of the loss functions.
