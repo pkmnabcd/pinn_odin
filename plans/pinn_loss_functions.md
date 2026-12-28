@@ -38,20 +38,34 @@ $$\mathcal{L}=\sum_sw_sE_s$$
 
 ## Derivatives
 The automatic differentiation is seeded with the following derivative of the loss function with respect to itself.
+
 $$\bar{\mathcal{L}}=\frac{\partial\mathcal{L}}{\partial\mathcal{L}}=1.0$$
+
 Since the total loss function is composed of possibly several sub-loss functions, in order to get the derivative of the total loss with respect to the output variables, the adjoints of the sub-loss functions are required.
 By the definitions explained in `plans/neural_network_and_automatic_differentiation.md`, the adjoint of each sub-loss function is the following.
+
 $$\bar{E}_s=\bar{\mathcal{L}}\frac{\partial\mathcal{L}}{\partial E_s}=\bar{\mathcal{L}}w_s$$
+
 For use in the gradient-descent algorithm, we must calculate for each output variable in the equation the derivative of the loss function with respect to that output variable.
 Since the output variables $\mathbf{y}$ input into the sub-loss functions, this implies that the sub-loss functions are the descendents of $\mathcal{y}$ in the computational graph.
 Thus, $\mathbf{y}$'s adjoint is the following.
+
 $$\bar{\mathbf{y}}=\sum_s\bar{E}_s\frac{\partial E_s}{\partial\mathbf{y}}$$
 
 Some sub-loss functions depend on just one output variable, while some depend on others.
 So, we will have to account for that and treat all the cases.
 
 ### Single-Variable Loss Functions
-First, the following is the derivative at $t=0$ at initial data point $\mathbf{x}_0^i$ of the initial condition error $E_0$ with respect to each output variable $y$ is the following.
+#### Initial Value
+First, the following is the derivative at $t=0$ at initial data point $\mathbf{x}_0^i$ of the initial condition error $E_0$ with respect to the associated output variable $y_0$ is the following.
+
+$$\frac{\partial{E_0}{\partial y_0}}=2(y(0,\mathbf{x}_0^i)-y_0^i)$$
+
+For the other output variables $y_i$ not associated with the initial value, the derivative is the following.
+
+$$\frac{\partial{E_0}{\partial y_i}}=0$$
+
+#### Boundary Conditions
 
 # Input, Output, and Processing Implementation Details
 Here, I will explain how these systems will be implemented.
