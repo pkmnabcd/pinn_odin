@@ -57,7 +57,7 @@ So, we will have to account for that and treat all the cases.
 
 ### Single-Variable Loss Functions
 #### Initial Value
-First, the following is the derivative at $t=0$ at initial data point $\mathbf{x}_0^i$ of the initial condition error $E_0$ with respect to the associated output variable $y_0$ is the following.
+The following is the derivative at $t=0$ at initial data point $\mathbf{x}_0^i$ of the initial condition error $E_0$ with respect to the associated output variable $y_0$ is the following.
 
 $$\frac{\partial{E_0}}{\partial y_0}=2(y(0,\mathbf{x}_0^i)-y_0^i)$$
 
@@ -65,7 +65,16 @@ For the other output variables $y_i$ not associated with the initial value, the 
 
 $$\frac{\partial{E_0}}{\partial y_i}=0$$
 
-#### Boundary Conditions
+#### Periodic Boundary Conditions
+
+#### Function Boundary Conditions
+The following is the derivative at $t_b^i$ at boundary data point $\mathbf{x}_b^i$ of the boundary condition error $E_b$ with respect to the associated output variable $y_b$ is the following.
+
+$$\frac{\partial{E_b}}{\partial y_b}=2(y(t_b^i,\mathbf{x}_b^i)-y_b^i)$$
+
+For the other output variables $y_i$ not associated with the boundary value, the derivative is the following.
+
+$$\frac{\partial{E_b}}{\partial y_i}=0$$
 
 # Input, Output, and Processing Implementation Details
 Here, I will explain how these systems will be implemented.
