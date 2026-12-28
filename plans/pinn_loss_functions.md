@@ -11,7 +11,7 @@ I will support the use of datasets that use one, several, or all the error funct
 
 ## Loss Functions
 There are many loss functions that may be summed into the total loss function for some data point $i$.
-For some data point $i$ in a dataset denoted with a subscript $s$, time values $t_s^i$, space values $\mathbf{x}_s^i$, solution output values $y_s^i$, and a neural network output value $y(t,\mathbf{x})$, the following are the currently supported loss functions.
+For some data point $i$ in a dataset denoted with a subscript $s$, time values $t_s^i$, space values $\mathbf{x}_s^i$, a solution output value $y_s^i$, and a neural network output value $y(t,\mathbf{x})$, the following are the currently supported loss functions.
 * $E_0$: Initial Conditions ($s=0$)
     * $`E_0=(y(0,\mathbf{x}_0^i)-y_0^i)^2`$
     * where $y_0^i$ is the initial value defined by some function of space.
