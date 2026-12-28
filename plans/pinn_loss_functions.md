@@ -65,6 +65,15 @@ For the other output variables $y_j$ not associated with the initial value, the 
 
 $$\frac{\partial{E_0}}{\partial y_j}=0$$
 
+#### Function Boundary Conditions
+The following is the derivative at $t_b^i$ at boundary data point $\mathbf{x}_b^i$ of the boundary condition error $E_b$ with respect to the associated output variable $y_b$ is the following.
+
+$$\frac{\partial{E_b}}{\partial y_b}=2(y(t_b^i,\mathbf{x}_b^i)-y_b^i)$$
+
+For the other output variables $y_j$ not associated with the boundary value, the derivative is the following.
+
+$$\frac{\partial{E_b}}{\partial y_j}=0$$
+
 #### Periodic Boundary Conditions
 Periodic boundary conditions involve checking two different points ($y(t_p^i,\mathbf{x}_1^i$ and $y(t_p^i,\mathbf{x}_2^i$) against one another, so an extra forward pass is needed to get the outputs $\mathbf{y}$ for both points.
 Once both sets of outputs are calculated, the loss functions can be calculated, and the backpropagation adjoints can be calculated with the following.
@@ -78,14 +87,22 @@ $$\frac{\partial{E_p}}{\partial y_2}=-2(y_1-y_2)$$
 
 See the last section of this doc for a discussion of how these are actually used.
 
-#### Function Boundary Conditions
-The following is the derivative at $t_b^i$ at boundary data point $\mathbf{x}_b^i$ of the boundary condition error $E_b$ with respect to the associated output variable $y_b$ is the following.
-
-$$\frac{\partial{E_b}}{\partial y_b}=2(y(t_b^i,\mathbf{x}_b^i)-y_b^i)$$
-
 For the other output variables $y_j$ not associated with the boundary value, the derivative is the following.
 
-$$\frac{\partial{E_b}}{\partial y_j}=0$$
+$$\frac{\partial{E_p}}{\partial y_j}=0$$
+
+#### Equation Satisfying
+For a differential equation residual $f(t,\mathbf{x})$, getting the associated residual error's derivative requires knowing the derivative of $f$ with respect to each output $y$.
+So, for each output variable $y$, the derivative is the following.
+
+$$\frac{\partial{E_e}}{\partial y}=2\frac{\partial f}{\partial y}$$
+
+This is probably different for each output variable, so the calculation must be provided by the user (or implemented automatically in the AD implementation).
+
+#### Data Value Coincidence
+For each output variable $y$, the derivative is the following.
+
+$$\frac{\partial E_d}{\partial y}=2(y(t_d^i,\mathbf{x}_d^i)-y_d^i)$$
 
 # Input, Output, and Processing Implementation Details
 Here, I will explain how these systems will be implemented.
