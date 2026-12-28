@@ -68,8 +68,15 @@ $$\frac{\partial{E_0}}{\partial y_j}=0$$
 #### Periodic Boundary Conditions
 Periodic boundary conditions involve checking two different points ($y(t_p^i,\mathbf{x}_1^i$ and $y(t_p^i,\mathbf{x}_2^i$) against one another, so an extra forward pass is needed to get the outputs $\mathbf{y}$ for both points.
 Once both sets of outputs are calculated, the loss functions can be calculated, and the backpropagation adjoints can be calculated with the following.
+Defining $y_1=y(t_p^i,\mathbf{x}_1^i)$ and $y_2=y(t_p^i,\mathbf{x}_2^i)$, we get the following derivative for $y_1$.
 
-TODO: Insert details about the two different derivatives and then how the different derivatives contribute to the different backpropagations
+$$\frac{\partial{E_p}}{\partial y_1}=2(y_1-y_2)$$
+
+and for $y_2$ we get the following.
+
+$$\frac{\partial{E_p}}{\partial y_2}=-2(y_1-y_2)$$
+
+See the last section of this doc for a discussion of how these are actually used.
 
 #### Function Boundary Conditions
 The following is the derivative at $t_b^i$ at boundary data point $\mathbf{x}_b^i$ of the boundary condition error $E_b$ with respect to the associated output variable $y_b$ is the following.
@@ -82,3 +89,14 @@ $$\frac{\partial{E_b}}{\partial y_j}=0$$
 
 # Input, Output, and Processing Implementation Details
 Here, I will explain how these systems will be implemented.
+For each input, you will specify which kind of input it is, specifying which loss functions are relevant.
+The weights for each loss function must also be specified.
+Most loss functions are pretty simple, but many require a system where the relevant output is specified.
+In the case of periodic boundary conditions, the loss function involves two different input points, so that case must also be handled.
+So, the calculation of the loss functions, the various options and parameters that must be passed, and the process of backpropagation must handle these different cases.
+
+Procedures will be defined for each loss function that will do the different calculations, pass in the inputs and indexes, and push the correct values onto the calculation tape.
+For some (eg the periodic boundary conditions), caches will be made and passed in to store the inputs, outputs, and intermediate values so that the backward propagation can be done based on both inputs.
+For example, with the periodic boundary conditions, after forward propagation is done with one set of inputs, all of the inputs, outputs, and intermediate values ($z$ and $h$ values) are saved in a cache while the second input has forward propagation done.
+Once the loss function is calculated, backpropagation is done on the second set of inputs, and then the saved results from the first inputs are restored, and backpropagation is done with the first set.
+This will add the total gradients from both inputs together.
