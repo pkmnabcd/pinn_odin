@@ -5,18 +5,25 @@ import "base:runtime"
 Mat :: struct {
     rows: int,
     cols: int,
-    mat: []f32,
+    mat: []f64,
 }
 
-mat_multiply_right_vec :: proc(mat: Mat, vec: []f32, out_vec: []f32) -> (ok: bool) {
-    if mat.rows != len(out_vec) || mat.cols != len(vec) {
+// TODO: One day replace this with faster matrix multiply algorithm
+mat_multiply_right_vec :: proc(mat: Mat, vec: []f64, out_vec: []f64) -> (ok: bool) {
+    if mat.rows != len(out_vec) || mat.cols != len(vec) || mat.mat == nil {
         ok = false
         return
     }
 
-    ok = true
     for r in 0..<mat.rows {
+        row := mat_get_row(mat, r) or_return
+        accum: f64 = 0.0
+        for c in 0..<mat.cols {
+            accum += vec[c] * row[c]
+        }
+        out_vec[r] = accum
     }
+    ok = true
     return
 }
 
@@ -24,17 +31,56 @@ mat_multiply :: proc{
     mat_multiply_right_vec,
 }
 
-mat_get_at :: proc(mat: Mat, row: int, col: int) -> (val: f32, ok: bool) {
+mat_get_at :: proc(mat: Mat, row: int, col: int) -> (val: f64, ok: bool) {
+    if row > mat.rows-1 || row < 0 || col > mat.cols-1 || col < 0 || mat.mat == nil {
+        ok = false
+        return
+    }
+
+    ok = true
+    val = mat.mat[mat.cols*row + col]
+    return
 }
 
-mat_set_at :: proc(mat: Mat, row: int, col: int, val: f32) -> (ok: bool) {
+mat_set_at :: proc(mat: ^Mat, row: int, col: int, val: f64) -> (ok: bool) {
+    if row > mat.rows-1 || row < 0 || col > mat.cols-1 || col < 0 || mat.mat == nil {
+        ok = false
+        return
+    }
+
+    ok = true
+    mat.mat[mat.cols*row + col] = val
+    return
 }
 
-// Maybe also mat_get_row or something that returns a slice that is the desired row
-// that might be more efficient?
+mat_get_row :: proc(mat: Mat, row: int) -> (row_slice: []f64, ok: bool) {
+    if row > mat.rows-1 || row < 0 || mat.mat == nil {
+        ok = false
+        return
+    }
 
-// multiply the transpose of the matrix by a vector w/o modifying the original
-mat_transpose_multiply :: proc(mat: Mat, vec: []f32, out_vec: []f32) -> (ok: bool) {
+    ok = true
+    row_slice = mat.mat[mat.cols*row : mat.cols*(row+1)]
+    return
+}
+
+// multiply the transpose of the matrix by a vector w/o modifying the original matrix
+// accumulates into the output vector, does not assume that it is cleared so that it can
+// be easily used in backpropagation accumulation
+mat_transpose_multiply_accum :: proc(mat: Mat, vec: []f64, out_vec: []f64) -> (ok: bool) {
+    if mat.rows != len(vec) || mat.cols != len(out_vec) || mat.mat == nil {
+        ok = false
+        return
+    }
+
+    for r in 0..<mat.rows {
+        row := mat_get_row(mat, r) or_return
+        for c in 0..<mat.cols {
+            out_vec[c] += row[c]*vec[r]
+        }
+    }
+    ok = true
+    return
 }
 
 mat_init :: proc(mat: ^Mat) -> (ok: bool, err: runtime.Allocator_Error) {
@@ -44,14 +90,14 @@ mat_init :: proc(mat: ^Mat) -> (ok: bool, err: runtime.Allocator_Error) {
         return
     }
 
-    mat_slice, make_err := make([]f32, mat.rows*mat.cols)
+    mat_slice, make_err := make([]f64, mat.rows*mat.cols)
     mat.mat = mat_slice
     ok = make_err == runtime.Allocator_Error.None
     err = make_err
     return
 }
 
-mat_delete :: proc(mat: Mat) -> (err: runtime.Allocator_Error) {
+mat_delete :: proc(mat: ^Mat) -> (err: runtime.Allocator_Error) {
     err = delete(mat.mat)
     return
 }
@@ -61,5 +107,5 @@ main :: proc() {
     mat.rows = 20
     mat.cols = 30
     ok, err := mat_init(&mat)
-    err = mat_delete(mat)
+    err = mat_delete(&mat)
 }
