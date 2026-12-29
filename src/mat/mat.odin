@@ -2,6 +2,14 @@ package mat
 
 import "base:runtime"
 
+/*
+This is a basic library for matrix operations for my NN.
+
+So that it can be used for gradient descent, matrices are updated with
+addition instead of assignment so that results can be accumulated.
+So, matrices/vectors should be zero-initialized when needed.
+*/
+
 Mat :: struct {
     rows: int,
     cols: int,
@@ -21,7 +29,23 @@ mat_multiply_right_vec :: proc(mat: Mat, vec: []f64, out_vec: []f64) -> (ok: boo
         for c in 0..<mat.cols {
             accum += vec[c] * row[c]
         }
-        out_vec[r] = accum
+        out_vec[r] += accum
+    }
+    ok = true
+    return
+}
+
+mat_multiply_col_vec_row_vec :: proc(col_vec: []f64, row_vec: []f64, out_mat: Mat) -> (ok: bool) {
+    if out_mat.rows != len(col_vec) || out_mat.cols != len(row_vec) || out_mat.mat == nil {
+        ok = false
+        return
+    }
+
+    for r in 0..<out_mat.rows {
+        row := mat_get_row(out_mat, r) or_return
+        for c in 0..<out_mat.cols {
+            row[c] += col_vec[r] * row_vec[c]
+        }
     }
     ok = true
     return
@@ -29,12 +53,13 @@ mat_multiply_right_vec :: proc(mat: Mat, vec: []f64, out_vec: []f64) -> (ok: boo
 
 mat_multiply :: proc{
     mat_multiply_right_vec,
+    mat_multiply_col_vec_row_vec,
 }
 
 // multiply the transpose of the matrix by a vector w/o modifying the original matrix
 // accumulates into the output vector, does not assume that it is cleared so that it can
 // be easily used in backpropagation accumulation
-mat_transpose_multiply_accum :: proc(mat: Mat, vec: []f64, out_vec: []f64) -> (ok: bool) {
+mat_transpose_multiply :: proc(mat: Mat, vec: []f64, out_vec: []f64) -> (ok: bool) {
     if mat.rows != len(vec) || mat.cols != len(out_vec) || mat.mat == nil {
         ok = false
         return
@@ -80,6 +105,17 @@ mat_get_row :: proc(mat: Mat, row: int) -> (row_slice: []f64, ok: bool) {
 
     ok = true
     row_slice = mat.mat[mat.cols*row : mat.cols*(row+1)]
+    return
+}
+
+mat_zero :: proc(mat: ^Mat) -> (ok: bool) {
+    for r in 0..<mat.rows {
+        row := mat_get_row(mat^, r) or_return
+        for c in 0..<mat.cols {
+            row[c] = 0.
+        }
+    }
+    ok = true
     return
 }
 
