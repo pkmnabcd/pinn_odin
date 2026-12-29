@@ -34,6 +34,18 @@ Unfortunately, I can't use the Odin built-in `matrix` type because it can only c
 So, I have to implement a matrix myself.
 They will be row-major slices of contiguous memory, meaning every value in a row of the matrix will be next to its row neighbors in memory, and the slice contains the entire matrix.
 
+## Initializaing
+The neural network's weights and biases have to be initialzed.
+We will initialize all bias values with zero.
+For the weight values, we will use [Glorot/Xavier Initialization](https://en.wikipedia.org/wiki/Weight_initialization).
+We will uniformly sample the weight values for layer $\ell$ within the following range:
+
+```math
+\left(-\sqrt{\frac{6}{n_{\ell-1}+n_{\ell+1}}},\sqrt{\frac{6}{n_{\ell-1}+n_{\ell+1}}}\right)
+```
+
+where $n_{\ell-1}$ is the number of inputs into the layer and $n_{\ell+1}$ is the number of outputs out of the layer.
+
 # Automatic Differentiation
 So far, the hardest thing about doing this project seems to be calculating the derivatives needed for the loss function and gradient descent.
 The derivatives in the loss function are the derivatives that are in the physics differential equation of interest.
