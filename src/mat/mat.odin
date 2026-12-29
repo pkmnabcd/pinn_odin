@@ -31,6 +31,25 @@ mat_multiply :: proc{
     mat_multiply_right_vec,
 }
 
+// multiply the transpose of the matrix by a vector w/o modifying the original matrix
+// accumulates into the output vector, does not assume that it is cleared so that it can
+// be easily used in backpropagation accumulation
+mat_transpose_multiply_accum :: proc(mat: Mat, vec: []f64, out_vec: []f64) -> (ok: bool) {
+    if mat.rows != len(vec) || mat.cols != len(out_vec) || mat.mat == nil {
+        ok = false
+        return
+    }
+
+    for r in 0..<mat.rows {
+        row := mat_get_row(mat, r) or_return
+        for c in 0..<mat.cols {
+            out_vec[c] += row[c]*vec[r]
+        }
+    }
+    ok = true
+    return
+}
+
 mat_get_at :: proc(mat: Mat, row: int, col: int) -> (val: f64, ok: bool) {
     if row > mat.rows-1 || row < 0 || col > mat.cols-1 || col < 0 || mat.mat == nil {
         ok = false
@@ -61,25 +80,6 @@ mat_get_row :: proc(mat: Mat, row: int) -> (row_slice: []f64, ok: bool) {
 
     ok = true
     row_slice = mat.mat[mat.cols*row : mat.cols*(row+1)]
-    return
-}
-
-// multiply the transpose of the matrix by a vector w/o modifying the original matrix
-// accumulates into the output vector, does not assume that it is cleared so that it can
-// be easily used in backpropagation accumulation
-mat_transpose_multiply_accum :: proc(mat: Mat, vec: []f64, out_vec: []f64) -> (ok: bool) {
-    if mat.rows != len(vec) || mat.cols != len(out_vec) || mat.mat == nil {
-        ok = false
-        return
-    }
-
-    for r in 0..<mat.rows {
-        row := mat_get_row(mat, r) or_return
-        for c in 0..<mat.cols {
-            out_vec[c] += row[c]*vec[r]
-        }
-    }
-    ok = true
     return
 }
 
