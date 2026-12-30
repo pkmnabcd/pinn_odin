@@ -1,6 +1,8 @@
 package mat
 
 import "base:runtime"
+import "core:math"
+import "core:math/rand"
 
 /*
 This is a basic library for matrix operations for my NN.
@@ -113,6 +115,21 @@ mat_zero :: proc(mat: ^Mat) -> (ok: bool) {
         row := mat_get_row(mat^, r) or_return
         for c in 0..<mat.cols {
             row[c] = 0.
+        }
+    }
+    ok = true
+    return
+}
+
+mat_randomize :: proc(mat: ^Mat) -> (ok: bool) {
+    // Randomizing with Glorot/Xavier Initialization
+    n_min_1 := mat.cols
+    n_plus_1 := mat.rows
+    bound: f64 = math.sqrt(6/(f64(n_min_1) + f64(n_plus_1)))
+    for r in 0..<mat.rows {
+        row := mat_get_row(mat^, r) or_return
+        for c in 0..<mat.cols {
+            row[c] = rand.float64_range(-1.*bound, bound)
         }
     }
     ok = true
