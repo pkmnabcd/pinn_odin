@@ -158,7 +158,7 @@ We know that this function has the following derivatives.
 This yields the following Taylor jet coefficients when applied to the above derivation (given an input $\mathbf{z}$ and an output $\mathbf{h}$), where everything is done element-wise.
 * $\mathbf{h}_0=\tanh(\mathbf{z}_0)$
 * $\mathbf{h}_1=(1-\tanh^2(\mathbf{z}_0)\odot\mathbf{z}_1$
-* $\mathbf{h}_2=(1-\tanh^2(\mathbf{z}_0)\odot\mathbf{z}_2-\tanh(\mathbf{z}_0)(1-\tanh^2(\mathbf{z}_0))\odot\mathbf{z}_1$
+* $\mathbf{h}_2=(1-\tanh^2(\mathbf{z}_0))\odot\mathbf{z}_2-\tanh(\mathbf{z}_0)(1-\tanh^2(\mathbf{z}_0))\odot\mathbf{z}_1$
 
 ### Forward-Mode AD Jets Implementation
 We will use the derived formulas for the Taylor jets and save the coefficients in the variables in the Tape discussed in the final section below.
