@@ -6,10 +6,20 @@ The main packages will be the following.
 * `main`: the main running of the program
 * `mat`: the row-major matrix type that I'll have to implement since the built-in matrix type can only contain 64 values.
 * `vec`: a couple functions for common vector operations
-* `pinn`: the creation, options setting, and running of the physics-informed neural network
+* `nn`: the structure, creation, and operations of the neural network itself
 * `ad_tape`: the forward and backward automatic differentiation tape structure and operations
     * Includes all the truncated taylor jets and adjoints and stuff
     * Also includes the various loss functions
     * It also includes saving copies of portions of the tape for use in other functions
+* `pinn`: the options setting and running of the physics-informed neural network
 * `data_io`: handles the reading and saving of input datasets and output predictions
 * `nn_io`: handles the reading of NN parameters for running the program with a saved NN and the writing of NN parameters to data files for reuse.
+
+## AD Tape
+This package will depend on the `nn`, `vec`, and `mat` packages.
+The packages `pinn` and maybe `main` will depend on it.
+
+I will define the various structs I need for the package in `ad_tape/types.odin`.
+These will be the tape item type, the types that union with it, and things like that.
+The package will define relatively simple `forward` and `backward` functions that use switch statements to do call different versions that actually modify the tape and apply the derivatives and stuff.
+I will have files like `ad_tape/forward.odin` and `ad_tape/backward.odin` to define these different alterations.
