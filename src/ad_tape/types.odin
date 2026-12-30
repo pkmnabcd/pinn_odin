@@ -1,6 +1,7 @@
 package ad_tape
 
 import "../mat"
+import "core:fmt"
 
 // Actual values are at taylor coefficient c0, first derivatives w.r.t. an input is at c1, etc
 // Adjoints are derivatives w.r.t. loss function
@@ -60,7 +61,28 @@ Loss_Combine_Op :: struct {
     out_idx: int,
 }
 
+Tape_Item :: union {
+    Layer_Vector,
+    Bias_Vector,
+    Weight_Matrix,
+    Loss_Value,
+    Linear_Op,
+    Activation_Op,
+    Residual_Calc_Op,
+    Sub_Loss_Calc_Op,
+    Loss_Combine_Op,
+}
+
 main :: proc() {
     op := Linear_Op{0, 1, 2, 4}
+    it: Tape_Item = op
+    it = Sub_Loss_Calc_Op{2, 5, Sub_Loss_Func.Init_Val}
+    fmt.printfln("Tape_Item size: %v", size_of(Tape_Item))
+    fmt.printfln("Layer_Vector size: %v", size_of(Layer_Vector))
+    fmt.printfln("Sub_Loss_Calc_Op size: %v", size_of(Sub_Loss_Calc_Op))
+    fmt.printfln("Weight_Matrix size: %v", size_of(Weight_Matrix))
+    fmt.printfln("[]f64 size: %v", size_of([]f64))
+    fmt.printfln("[][]f64 size: %v", size_of([][]f64))
+    fmt.printfln("f64 size: %v", size_of(f64))
     return
 }
