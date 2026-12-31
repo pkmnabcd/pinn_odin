@@ -114,6 +114,28 @@ nn_make :: proc(nn: ^Neural_Net, layer_widths: []int) -> (ok: bool, err: runtime
     return
 }
 
+nn_randomize_weights :: proc(nn: ^Neural_Net) -> (ok: bool) {
+    if len(nn.weight_mats) < 1 {
+        ok = false
+        return
+    }
+
+    // Check if each matrix is initialized
+    for weight_mat in nn.weight_mats {
+        if weight_mat.mat == nil {
+            ok = false
+            return
+        }
+    }
+
+    for &weight_mat in nn.weight_mats {
+        mat.mat_randomize(&weight_mat) or_return
+    }
+
+    ok = true
+    return
+}
+
 main :: proc() {
     nn := Neural_Net{}
     weights: []int = {4, 3, 2, 1}
@@ -122,5 +144,12 @@ main :: proc() {
         fmt.printfln("Not ok with the following allocator error: %v", err)
     } else {
         fmt.printfln("Initialized Neural Net: %v", nn)
+    }
+    fmt.println()
+    ok = nn_randomize_weights(&nn)
+    if !ok {
+        fmt.println("Error")
+    } else {
+        fmt.printfln("Weights Randomized Neural Net: %v", nn)
     }
 }
