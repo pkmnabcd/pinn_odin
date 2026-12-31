@@ -136,6 +136,63 @@ nn_make :: proc(nn: ^Neural_Net, layer_widths: []int) -> (ok: bool, err: runtime
     return
 }
 
+nn_delete :: proc(nn: ^Neural_Net) -> (err: runtime.Allocator_Error) {
+    err = delete(nn.input_layer)
+    if err != runtime.Allocator_Error.None {
+        return
+    }
+
+    err = delete(nn.output_layer)
+    if err != runtime.Allocator_Error.None {
+        return
+    }
+
+    for layer in nn.linear_layers {
+        err = delete(layer)
+        if err != runtime.Allocator_Error.None {
+            return
+        }
+    }
+    err = delete(nn.linear_layers)
+    if err != runtime.Allocator_Error.None {
+        return
+    }
+
+    for layer in nn.activation_layers {
+        err = delete(layer)
+        if err != runtime.Allocator_Error.None {
+            return
+        }
+    }
+    err = delete(nn.activation_layers)
+    if err != runtime.Allocator_Error.None {
+        return
+    }
+
+    for layer in nn.bias_vectors {
+        err = delete(layer)
+        if err != runtime.Allocator_Error.None {
+            return
+        }
+    }
+    err = delete(nn.bias_vectors)
+    if err != runtime.Allocator_Error.None {
+        return
+    }
+
+    for &weight in nn.weight_mats {
+        err = mat.mat_delete(&weight)
+        if err != runtime.Allocator_Error.None {
+            return
+        }
+    }
+    err = delete(nn.weight_mats)
+    if err != runtime.Allocator_Error.None {
+        return
+    }
+    return
+}
+
 main :: proc() {
     nn := Neural_Net{}
     weights: []int = {4, 3, 2, 1}
@@ -145,6 +202,7 @@ main :: proc() {
     } else {
         fmt.printfln("Initialized Neural Net: %v", nn)
     }
+
     fmt.println()
     ok = nn_randomize_weights(&nn)
     if !ok {
@@ -152,4 +210,6 @@ main :: proc() {
     } else {
         fmt.printfln("Weights Randomized Neural Net: %v", nn)
     }
+
+    err = nn_delete(&nn)
 }
