@@ -15,6 +15,28 @@ Neural_Net :: struct {
     weight_mats: []mat.Mat,
 }
 
+nn_randomize_weights :: proc(nn: ^Neural_Net) -> (ok: bool) {
+    if len(nn.weight_mats) < 1 {
+        ok = false
+        return
+    }
+
+    // Check if each matrix is initialized
+    for weight_mat in nn.weight_mats {
+        if weight_mat.mat == nil {
+            ok = false
+            return
+        }
+    }
+
+    for &weight_mat in nn.weight_mats {
+        mat.mat_randomize(&weight_mat) or_return
+    }
+
+    ok = true
+    return
+}
+
 /*
 Initialize the neural network
 
@@ -109,28 +131,6 @@ nn_make :: proc(nn: ^Neural_Net, layer_widths: []int) -> (ok: bool, err: runtime
     nn.weight_mats[hidden_layer_count].rows = layer_widths[hidden_layer_count+1]
     ok, err = mat.mat_init(&nn.weight_mats[hidden_layer_count])
     if !ok do return
-
-    ok = true
-    return
-}
-
-nn_randomize_weights :: proc(nn: ^Neural_Net) -> (ok: bool) {
-    if len(nn.weight_mats) < 1 {
-        ok = false
-        return
-    }
-
-    // Check if each matrix is initialized
-    for weight_mat in nn.weight_mats {
-        if weight_mat.mat == nil {
-            ok = false
-            return
-        }
-    }
-
-    for &weight_mat in nn.weight_mats {
-        mat.mat_randomize(&weight_mat) or_return
-    }
 
     ok = true
     return
