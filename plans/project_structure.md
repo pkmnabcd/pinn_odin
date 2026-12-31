@@ -26,3 +26,7 @@ I will define the various structs I need for the package in `ad_engine/types.odi
 These will be the tape item type, the types that union with it, and things like that.
 The package will define relatively simple `forward` and `backward` functions that use switch statements to do call different versions that actually modify the tape and apply the derivatives and stuff.
 I will have files like `ad_engine/forward.odin` and `ad_engine/backward.odin` to define these different alterations.
+
+First, I will add things to the tape and set some settings based on input from `pinn`.
+I will initialize input -> output to the tape, do the forward passes needed to get the derivatives, then add the correct sub-loss and loss functions to the tape.
+In my forward and backward functions, I will pass the tape and index of the associated operation in the tape.
