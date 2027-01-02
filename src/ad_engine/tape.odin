@@ -3,6 +3,7 @@ package ad_engine
 import "base:runtime"
 
 import "../nn"
+import "../mat"
 
 /*
 Test whether the given index is out of the bounds of the given tape
@@ -42,6 +43,56 @@ init_layer_vector :: proc(tape: ^[dynamic]Tape_Item, nn_slice: []f64) -> (ok: bo
 
     num: int
     num, err = append(tape, input_layer)
+    if err != runtime.Allocator_Error.None || num != 1 {
+        ok = false
+        return
+    }
+    ok = true
+    return
+}
+
+@(private="file")
+init_bias_vector :: proc(tape: ^[dynamic]Tape_Item, nn_slice: []f64) -> (ok: bool, err: runtime.Allocator_Error) {
+    biases := Bias_Vector{}
+
+    // The values are the same as the nn's values
+    biases.values = nn_slice
+
+    // Make adjoints slice
+    biases.adjoints, err = make([]f64, len(nn_slice))
+    if err != runtime.Allocator_Error.None {
+        ok = false
+        return
+    }
+
+    num: int
+    num, err = append(tape, biases)
+    if err != runtime.Allocator_Error.None || num != 1 {
+        ok = false
+        return
+    }
+    ok = true
+    return
+}
+
+@(private="file")
+init_weight_mat :: proc(tape: ^[dynamic]Tape_Item, nn_mat: mat.Mat) -> (ok: bool, err: runtime.Allocator_Error) {
+    weights := Weight_Matrix{}
+
+    // The values are the same as the nn's values
+    weights.values = nn_mat
+
+    // Make adjoints matrix
+    weights.adjoints = mat.Mat{}
+    weights.adjoints.rows = nn_mat.rows
+    weights.adjoints.cols = nn_mat.cols
+    ok, err = mat.mat_init(&weights.adjoints)
+    if !ok {
+        return
+    }
+
+    num: int
+    num, err = append(tape, weights)
     if err != runtime.Allocator_Error.None || num != 1 {
         ok = false
         return
