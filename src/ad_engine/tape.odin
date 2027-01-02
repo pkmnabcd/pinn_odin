@@ -77,5 +77,17 @@ Free all the memory associated with the tape except for the stuff that
 is a part of the nn.Neural_Network struct
 */
 tape_destroy :: proc(tape: ^[dynamic]Tape_Item) -> (ok: bool, err: runtime.Allocator_Error) {
+    // Iterate over the whole tape from start to end and free
+    // the memory that was created in the tape_init procedures
+    // while leaving memory that is taken from the Neural_Net
+    // struct input untouched
+
+    // Finally the memory taken by the tape itself
+    err = delete(tape^)
+    if err != runtime.Allocator_Error.None {
+        ok = false
+        return
+    }
+    ok = true
     return
 }
